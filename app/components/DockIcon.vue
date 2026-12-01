@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhArrowSquareOut, PhArticle, PhBookOpen, PhBookmarkSimple, PhCards, PhChatsCircle, PhEnvelopeSimple, PhFeather, PhGearSix, PhHouse, PhIdentificationCard, PhImageSquare } from '@phosphor-icons/vue'
+import { PhArrowSquareOut, PhArticle, PhBookOpen, PhBookmarkSimple, PhCards, PhChatsCircle, PhEnvelopeSimple, PhFeather, PhGearSix, PhHouse, PhIdentificationCard, PhImageSquare, PhNewspaper } from '@phosphor-icons/vue'
 import type { Component } from 'vue'
 import type { MenuType, Skin } from '~/utils/site'
 
@@ -17,6 +17,7 @@ const ICONS: Record<MenuType | 'admin', Component> = {
   diary: PhFeather,
   guestbook: PhEnvelopeSimple,
   qna: PhChatsCircle,
+  steemit: PhNewspaper,
   link: PhArrowSquareOut,
   admin: PhGearSix,
 }

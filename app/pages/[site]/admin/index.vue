@@ -43,6 +43,7 @@ function addMenu() {
   if (t.type === 'clip') Object.assign(item, { clipId: clips.value[0]?.id ?? '', view: 'board', label: clips.value[0]?.name ?? 'Clip' })
   if (t.type === 'page') Object.assign(item, { pageName: pages.value[0]?.name ?? '', label: pages.value[0]?.title ?? 'Page' })
   if (t.type === 'link') item.url = 'https://'
+  if (t.type === 'steemit') item.steemUser = ''
   draft.value.menu.push(item)
 }
 function moveMenu(i: number, d: number) {
@@ -280,6 +281,9 @@ onBeforeRouteLeave(() => (dirty.value ? confirm('저장하지 않은 설정이 �
             <select v-model="m.pageName" class="mh-select">
               <option v-for="p in pages" :key="p.id" :value="p.name">{{ p.title }}</option>
             </select>
+          </div>
+          <div v-else-if="m.type === 'steemit'" class="mh-row sub">
+            <input class="mh-input" placeholder="스팀잇 유저네임 (예: @steemit)" :value="m.steemUser ? `@${m.steemUser}` : ''" @change="m.steemUser = normalizeSteemUser(($event.target as HTMLInputElement).value)">
           </div>
           <div v-else-if="m.type === 'link'" class="mh-row sub">
             <input v-model.trim="m.url" class="mh-input" placeholder="https://">

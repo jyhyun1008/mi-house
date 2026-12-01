@@ -46,7 +46,7 @@ export interface PinLink {
   label: string
 }
 
-const PIN_PATH = /^(?:pages|gallery|clips|about|diary|guestbook|qna)(?:\/[^\s?#/]+)?$/
+const PIN_PATH = /^(?:pages|gallery|clips|about|diary|guestbook|qna|steemit\/[a-z0-9.-]+)(?:\/[^\s?#/]+)?$/
 
 export interface BannerItem {
   id: string
@@ -56,7 +56,7 @@ export interface BannerItem {
   label: string
 }
 
-export type MenuType = 'home' | 'about' | 'gallery' | 'pages' | 'clips' | 'clip' | 'diary' | 'guestbook' | 'qna' | 'page' | 'link'
+export type MenuType = 'home' | 'about' | 'gallery' | 'pages' | 'clips' | 'clip' | 'diary' | 'guestbook' | 'qna' | 'steemit' | 'page' | 'link'
 
 export const MENU_TYPES: { type: MenuType, label: string, desc: string }[] = [
   { type: 'home', label: 'Top', desc: '첫 화면' },
@@ -69,6 +69,7 @@ export const MENU_TYPES: { type: MenuType, label: string, desc: string }[] = [
   { type: 'diary', label: 'Diary', desc: '노트를 일기장처럼' },
   { type: 'guestbook', label: 'Guestbook', desc: '방명록 (노트 답글)' },
   { type: 'qna', label: 'Q&A', desc: '네퀘돈 질문·답변' },
+  { type: 'steemit', label: 'Steemit', desc: '스팀잇 게시글' },
   { type: 'link', label: 'Link', desc: '외부 링크' },
 ]
 
@@ -81,6 +82,8 @@ export interface MenuItem {
   view?: 'board' | 'scrap'
   pageName?: string
   url?: string
+  /** steemit account name (no @) */
+  steemUser?: string
 }
 
 export type FontId = 'gothic' | 'myeongjo' | 'hand' | 'mona12' | 'pretendard' | 'bonmyeongjo'
@@ -258,6 +261,7 @@ export function normalizeConfig(raw: unknown, title = ''): SiteConfig {
         ...(m.view === 'scrap' || m.view === 'board' ? { view: m.view } : {}),
         ...(m.pageName ? { pageName: str(m.pageName, 256) } : {}),
         ...(m.url ? { url: safeHttpUrl(str(m.url)) ?? '' } : {}),
+        ...(m.type === 'steemit' ? { steemUser: normalizeSteemUser(m.steemUser) } : {}),
       }))
     : d.menu
   return {

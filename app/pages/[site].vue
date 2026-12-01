@@ -117,6 +117,7 @@ function menuTo(m: MenuItem): string {
     case 'home': return path()
     case 'clip': return path(`clips/${m.clipId ?? ''}`)
     case 'page': return path(`pages/${encodeURIComponent(m.pageName ?? '')}`)
+    case 'steemit': return path(`steemit/${m.steemUser ?? ''}`)
     case 'link': return m.url ?? '#'
     default: return path(m.type)
   }

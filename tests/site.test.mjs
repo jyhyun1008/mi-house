@@ -15,7 +15,8 @@ async function load(file, globals = {}) {
 const url = await load('url.ts')
 const misskey = await load('misskey.ts', { fetch: () => {}, AbortSignal })
 const domain = await load('domain.ts', { safeHttpUrl: url.safeHttpUrl })
-const site = await load('site.ts', { safeHttpUrl: url.safeHttpUrl, normalizeHost: misskey.normalizeHost, normalizeDomain: domain.normalizeDomain, domainSite: () => null })
+const steem = await load('steem.ts', { fetch: () => {}, AbortSignal })
+const site = await load('site.ts', { normalizeSteemUser: steem.normalizeSteemUser, safeHttpUrl: url.safeHttpUrl, normalizeHost: misskey.normalizeHost, normalizeDomain: domain.normalizeDomain, domainSite: () => null })
 
 test('config round-trips through page blocks', () => {
   const c = site.defaultConfig('Jay')
